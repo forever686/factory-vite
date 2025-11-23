@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useStore, FactoryObject } from '@/store/useStore';
-import { Text, Edges, useCursor } from '@react-three/drei';
+import { Text, Edges, useCursor, Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 
 interface RoomProps {
@@ -92,48 +92,48 @@ export default function Room({ data }: RoomProps) {
             </group>
 
             {/* 4. 四个角落的加固柱 (Pillars) - 增加工业感 */}
-            {/* 既然不要太细的线，那就加四个细长方体作为铝型材立柱 */}
             {(() => {
                 const offsetW = width / 2;
                 const offsetD = depth / 2;
-                const pillarSize = 0.15; // 柱子粗细
+                const pillarSize = 0.5; // 柱子粗细
                 return [
                     [-offsetW, -offsetD], [offsetW, -offsetD],
                     [-offsetW, offsetD], [offsetW, offsetD]
                 ].map((pos, i) => (
-                    <mesh key={i} position={[pos[0], wallHeight / 2, pos[1]]}>
+                    <mesh key={i} position={[pos[0], wallHeight / 2, pos[1]]} castShadow>
                         <boxGeometry args={[pillarSize, wallHeight, pillarSize]} />
-                        <meshStandardMaterial color={style.frameColor} metalness={0.5} roughness={0.5} />
+                        <meshStandardMaterial
+                            color="#1E293B"
+                            metalness={0.7}
+                            roughness={0.3}
+                        />
                     </mesh>
                 ));
             })()}
 
-            {/* 5. 顶部的标签牌 (Label) */}
-            {/* 实实在在的牌子，贴在房间正上方或挂在墙上 */}
-            <group position={[0, wallHeight + 0.3, 0]}>
+            {/* 5. 顶部的标签牌 (Label) - 使用 Billboard 面向相机 */}
+            <Billboard position={[0, wallHeight + 0.3, 0]}>
                 {/* 牌子背景 */}
                 <mesh position={[0, 0, 0]}>
-                    <boxGeometry args={[data.name.length * 0.3 + 0.6, 0.4, 0.05]} />
+                    <boxGeometry args={[data.name.length * 0.3 + 4, 2, 0.05]} />
                     <meshStandardMaterial color="#1E293B" />
                 </mesh>
                 {/* 文字 */}
                 <Text
                     position={[0, 0, 0.06]}
-                    fontSize={0.2}
-                    color="#FFFFFF"
+                    fontSize={1.5}
+                    color="#3B82F6"
                     anchorX="center"
                     anchorY="middle"
                 >
                     {data.name}
                 </Text>
-            </group>
+            </Billboard>
 
             {/* 6. 门 (Door) - 在前面开个口，更有生活感 */}
-            {/* 简单的做法：用一个边框表示门 */}
             <group position={[0, wallHeight / 2, depth / 2]}>
                 <mesh position={[0, -wallHeight / 2 + 1, 0]}>
                     <planeGeometry args={[1.2, 2]} />
-                    {/* 门稍微深色一点，半透明 */}
                     <meshStandardMaterial color="#000000" transparent opacity={0.2} />
                 </mesh>
                 {/* 门框 */}

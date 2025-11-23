@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useStore, FactoryObject } from '@/store/useStore';
+import * as THREE from 'three';
 
 interface WallProps {
     data: FactoryObject;
@@ -10,12 +11,19 @@ export default function Wall({ data }: WallProps) {
     const [hovered, setHovered] = useState(false);
     const isSelected = selectedId === data.id;
 
-    // Determine color based on state
-    const getColor = () => {
-        if (isSelected) return "#ffd700"; // Gold when selected
-        if (hovered) return "#f0f0f0"; // Light gray when hovered
-        return data.color || "#e0e0e0"; // Custom color or default
-    };
+    const { dimensions, color } = data;
+    const [width, height, depth] = dimensions;
+
+    const material = useMemo(() => {
+        const baseColor = color || '#64748B';
+        return new THREE.MeshStandardMaterial({
+            color: isSelected ? '#3B82F6' : (hovered ? '#94A3B8' : baseColor),
+            roughness: 0.8,
+            metalness: 0.2,
+            emissive: isSelected ? '#1D4ED8' : '#000000',
+            emissiveIntensity: isSelected ? 0.3 : 0
+        });
+    }, [color, isSelected, hovered]);
 
     return (
         <group
@@ -35,12 +43,9 @@ export default function Wall({ data }: WallProps) {
                 document.body.style.cursor = 'default';
             }}
         >
-            <mesh>
-                <boxGeometry args={data.dimensions} />
-                <meshStandardMaterial
-                    color={getColor()}
-                    roughness={0.5}
-                />
+            <mesh castShadow receiveShadow>
+                <boxGeometry args={[width, height, depth]} />
+                <primitive object={material} />
             </mesh>
         </group>
     );

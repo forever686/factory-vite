@@ -1,0 +1,396 @@
+{
+  "id": "36fe6db5-a680-4235-a9e7-ab12dbc77b31",
+  "name": "version1",
+  "creator": "tester1",
+  "timestamp": "2025-11-23T13:25:49.664Z",
+  "data": {
+    "factoryDimensions": {
+      "width": 100,
+      "depth": 60,
+      "height": 10
+    },
+    "objects": [
+      {
+        "id": "4146f5dd-9e45-46cc-974e-ee1521656c83",
+        "type": "CRANE",
+        "name": "行车",
+        "position": [
+          88.79999999999978,
+          1,
+          24.4999999999999
+        ],
+        "rotation": [
+          0,
+          -0.2617993877991494,
+          0
+        ],
+        "dimensions": [
+          10,
+          2,
+          5
+        ]
+      },
+      {
+        "id": "647566f7-7c7d-4138-82a7-89c67eed2f47",
+        "type": "MACHINE",
+        "name": "数控车床",
+        "position": [
+          4.600000000000001,
+          0,
+          29.800000000000004
+        ],
+        "rotation": [
+          0,
+          -1.570796326794896,
+          0
+        ],
+        "dimensions": [
+          3,
+          1.8,
+          1.5
+        ],
+        "color": "#4B5563",
+        "equipmentType": "LATHE",
+        "category": "MACHINING"
+      },
+      {
+        "id": "a43a70cd-8beb-4f87-9ca1-22a099397a48",
+        "type": "MACHINE",
+        "name": "CNC机床",
+        "position": [
+          7.5,
+          0,
+          10
+        ],
+        "rotation": [
+          0,
+          -4.71238898038469,
+          0
+        ],
+        "dimensions": [
+          3,
+          2.5,
+          2
+        ],
+        "color": "#4B5563",
+        "equipmentType": "CNC",
+        "category": "MACHINING"
+      },
+      {
+        "id": "b89a0904-1cc5-41b3-bdbc-e8205981f7c2",
+        "type": "ROOM",
+        "name": "新房间",
+        "position": [
+          5,
+          0,
+          54
+        ],
+        "rotation": [
+          0,
+          3.1415926535897936,
+          0
+        ],
+        "dimensions": [
+          10,
+          4,
+          10
+        ]
+      },
+      {
+        "id": "ad6091ca-b08b-4431-8384-caff6a1b9c25",
+        "type": "WINDOW",
+        "name": "窗户",
+        "position": [
+          19,
+          3.51540833881839,
+          0.5
+        ],
+        "rotation": [
+          0,
+          1.1102230246251565e-16,
+          0
+        ],
+        "dimensions": [
+          2,
+          1.5,
+          0.2
+        ],
+        "color": "#94A3B8",
+        "canFloat": true
+      },
+      {
+        "id": "b4bb4f13-6c12-4c86-808b-0905846eefa2",
+        "type": "MACHINE",
+        "name": "配电柜",
+        "position": [
+          30.5,
+          0,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "32a54d60-6e3e-47e3-b5f5-fa4d7550b040",
+        "type": "MACHINE",
+        "name": "配电柜 (副本)",
+        "position": [
+          30.5,
+          0,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "eaa6c0e4-3596-4a94-b581-d88dd4903bda",
+        "type": "MACHINE",
+        "name": "配电柜 (副本",
+        "position": [
+          35,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "2ade6ecf-6cb8-468d-bd20-2525885ff05b",
+        "type": "MACHINE",
+        "name": "配电柜 (副本) (副",
+        "position": [
+          35.105652123591724,
+          0,
+          6.6896606608806595
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "507d009b-b258-4a55-a844-a1d3a086b086",
+        "type": "MACHINE",
+        "name": "配电柜 (副本) (副本) (副本) (副本)",
+        "position": [
+          34.5,
+          0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "b62fb02d-9a5f-4ab1-a034-b84a80d93d5c",
+        "type": "MACHINE",
+        "name": "配电柜 ( (副本) (副本)",
+        "position": [
+          32.5,
+          0,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "5e01ba14-613b-4e2d-a08b-e03d6510829f",
+        "type": "MACHINE",
+        "name": "配电柜  (副本)",
+        "position": [
+          35.89800524152615,
+          0,
+          5.920257298321217
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "61707bbf-792c-46bc-9929-4554f8c8f6fc",
+        "type": "MACHINE",
+        "name": "配电柜 (副本) (副本) (副本) (副本) (副本) (副本) (副本)",
+        "position": [
+          31.5,
+          0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          0.8,
+          2.2,
+          0.6
+        ],
+        "color": "#E5E7EB",
+        "equipmentType": "ELECTRICAL_CABINET",
+        "category": "FACILITY"
+      },
+      {
+        "id": "6e0ceef4-5333-427e-9b28-dd84c4916dcc",
+        "type": "MACHINE",
+        "name": "CNC机床",
+        "position": [
+          8.140979600098024,
+          0,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "dimensions": [
+          3,
+          2.5,
+          2
+        ],
+        "color": "#4B5563",
+        "equipmentType": "CNC",
+        "category": "MACHINING"
+      },
+      {
+        "id": "b565fb47-345a-4de3-81e6-defb2aab07c4",
+        "type": "CRANE",
+        "name": "行车",
+        "position": [
+          51.120378943427866,
+          0,
+          18.61334925971408
+        ],
+        "rotation": [
+          0,
+          -0.2617993877991494,
+          0
+        ],
+        "dimensions": [
+          10,
+          2,
+          5
+        ]
+      },
+      {
+        "id": "b4b03345-bad8-49f8-83fd-e373fa86b2d2",
+        "type": "MACHINE",
+        "name": "货架二三",
+        "position": [
+          31,
+          0,
+          58.5
+        ],
+        "rotation": [
+          0,
+          -1.1102230246251565e-16,
+          0
+        ],
+        "dimensions": [
+          2,
+          2.5,
+          0.8
+        ],
+        "color": "#D97706",
+        "equipmentType": "SHELF",
+        "category": "STORAGE_LOGISTICS"
+      }
+    ],
+    "floorMarkers": [
+      {
+        "id": "48c917cc-0245-4825-9760-8e50809b8fd4",
+        "type": "rectangle",
+        "name": "装配区",
+        "points": [
+          [
+            79.9826582203303,
+            59.99880696680606
+          ],
+          [
+            70.02114601547488,
+            50.03760998341832
+          ]
+        ],
+        "color": "#F59E0B",
+        "width": 5,
+        "label": "装配区",
+        "filled": true,
+        "opacity": 0.2,
+        "showLabel": true
+      }
+    ]
+  }
+}

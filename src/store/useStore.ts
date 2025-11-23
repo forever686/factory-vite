@@ -14,7 +14,7 @@ export interface FactoryObject {
     properties?: Record<string, any>;
     parentId?: string; // For hierarchy (e.g. Window in Wall, Machine in Room)
     canFloat?: boolean; // Whether object can be positioned above ground (default: false)
-    equipmentType?: 'CNC' | 'ASSEMBLY_TABLE' | 'DEEP_HOLE_DRILL' | 'SHELF' | 'WELDING_GAS' | 'LATHE' | 'GANTRY_MILL' | 'CMM' | 'ELECTRICAL_CABINET' | 'INSPECTION_ROOM' | 'RAW_MATERIAL'; // Equipment subtype
+    equipmentType?: 'CNC' | 'LATHE' | 'GANTRY_MILL' | 'DEEP_HOLE_DRILL' | 'PIPE_LASER_CUTTER' | 'BAND_SAW' | 'PIPE_BENDER' | 'CMM' | 'INSPECTION_ROOM' | 'ELECTRICAL_CABINET' | 'TRANSFORMER' | 'ASSEMBLY_TABLE' | 'WELDING_GAS' | 'SHELF' | 'RAW_MATERIAL'; // Equipment subtype
 }
 
 export interface FloorMarker {
@@ -28,6 +28,21 @@ export interface FloorMarker {
     filled?: boolean; // Whether to fill the shape (for zones)
     opacity?: number; // Fill opacity (0-1), default 0.2
     showLabel?: boolean; // Whether to show the label, default true
+}
+
+export interface WallConfig {
+    visible: boolean;
+    opacity: number;
+    transparent: boolean;
+    color: string;
+}
+
+export interface RoofConfig {
+    type: 'NONE' | 'FLAT' | 'SLOPED';
+    height: number; // Height of the slope (apex height relative to wall top)
+    color: string;
+    opacity: number;
+    transparent: boolean;
 }
 
 interface FactoryState {
@@ -48,13 +63,24 @@ interface FactoryState {
         width: number;
         shapeType: 'line' | 'rectangle' | 'circle';
         isZoneMode: boolean;
+        zoneLabel?: string;
     };
     selectedMarkerId: string | null;
     markerMoveMode: boolean; // Toggle for moving markers vs camera control
     isDraggingMarker: boolean; // True when actively dragging a marker
     isHoveringMarker: boolean; // True when mouse is over a selected marker
+    transformMode: 'translate' | 'rotate' | 'scale'; // Current transform mode
+
+    // Structure Config
+    wallConfig: WallConfig;
+    roofConfig: RoofConfig;
+    placementRestricted: boolean;
 
     setFactoryDimensions: (dimensions: { width: number; depth: number; height: number }) => void;
+    setWallConfig: (config: Partial<WallConfig>) => void;
+    setRoofConfig: (config: Partial<RoofConfig>) => void;
+    setPlacementRestricted: (restricted: boolean) => void;
+
     addObject: (object: FactoryObject) => void;
     updateObject: (id: string, updates: Partial<FactoryObject>) => void;
     removeObject: (id: string) => void;
@@ -66,13 +92,18 @@ interface FactoryState {
     addFloorMarker: (marker: FloorMarker) => void;
     removeFloorMarker: (id: string) => void;
     setDrawingMode: (mode: boolean) => void;
-    setMarkerSettings: (settings: { color: string; width: number; shapeType: 'line' | 'rectangle' | 'circle'; isZoneMode: boolean }) => void;
+    setMarkerSettings: (settings: { color: string; width: number; shapeType: 'line' | 'rectangle' | 'circle'; isZoneMode: boolean; zoneLabel?: string }) => void;
     setSelectedMarkerId: (id: string | null) => void;
     updateFloorMarker: (id: string, updates: Partial<FloorMarker>) => void;
     duplicateFloorMarker: (id: string) => void;
     setMarkerMoveMode: (mode: boolean) => void;
     setIsDraggingMarker: (dragging: boolean) => void;
     setIsHoveringMarker: (hovering: boolean) => void;
+    setTransformMode: (mode: 'translate' | 'rotate' | 'scale') => void;
+
+    // View Mode
+    is2DMode: boolean;
+    setIs2DMode: (is2D: boolean) => void;
 
     // Actions for file persistence
     loadState: (state: Partial<FactoryState>) => void;
@@ -98,14 +129,37 @@ export const useStore = create<FactoryState>()(
                 color: '#F59E0B',
                 width: 5,
                 shapeType: 'line',
-                isZoneMode: false
+                isZoneMode: false,
+                zoneLabel: ''
             },
             selectedMarkerId: null,
             markerMoveMode: false,
             isDraggingMarker: false,
             isHoveringMarker: false,
+            transformMode: 'translate',
+            is2DMode: false,
+
+            // Default Structure Config
+            wallConfig: {
+                visible: true,
+                opacity: 0.3,
+                transparent: true,
+                color: '#ffffff'
+            },
+            roofConfig: {
+                type: 'NONE',
+                height: 5,
+                opacity: 1,
+                transparent: false,
+                color: '#4B5563'
+            },
+            placementRestricted: false,
 
             setFactoryDimensions: (dimensions) => set({ factoryDimensions: dimensions }),
+            setWallConfig: (config) => set((state) => ({ wallConfig: { ...state.wallConfig, ...config } })),
+            setRoofConfig: (config) => set((state) => ({ roofConfig: { ...state.roofConfig, ...config } })),
+            setPlacementRestricted: (restricted) => set({ placementRestricted: restricted }),
+
             addObject: (object) => set((state) => ({ objects: [...state.objects, object] })),
             updateObject: (id, updates) =>
                 set((state) => ({
@@ -134,10 +188,11 @@ export const useStore = create<FactoryState>()(
 
                     return {
                         objects: [...state.objects, duplicate],
-                        selectedId: duplicate.id
+                        selectedId: duplicate.id,
+                        selectedMarkerId: null
                     };
                 }),
-            setSelectedId: (id) => set({ selectedId: id }),
+            setSelectedId: (id) => set((state) => ({ selectedId: id, selectedMarkerId: id ? null : state.selectedMarkerId })),
             setShowGrid: (show) => set({ showGrid: show }),
             setSnapToGrid: (snap) => set({ snapToGrid: snap }),
             setSnapInterval: (interval) => set({ snapInterval: interval }),
@@ -148,7 +203,7 @@ export const useStore = create<FactoryState>()(
             })),
             setDrawingMode: (mode) => set({ drawingMode: mode }),
             setMarkerSettings: (settings) => set({ markerSettings: settings }),
-            setSelectedMarkerId: (id) => set({ selectedMarkerId: id }),
+            setSelectedMarkerId: (id) => set((state) => ({ selectedMarkerId: id, selectedId: id ? null : state.selectedId })),
             updateFloorMarker: (id, updates) =>
                 set((state) => ({
                     floorMarkers: state.floorMarkers.map((m) => (m.id === id ? { ...m, ...updates } : m))
@@ -171,12 +226,15 @@ export const useStore = create<FactoryState>()(
 
                     return {
                         floorMarkers: [...state.floorMarkers, newMarker],
-                        selectedMarkerId: newMarker.id
+                        selectedMarkerId: newMarker.id,
+                        selectedId: null
                     };
                 }),
             setMarkerMoveMode: (mode) => set({ markerMoveMode: mode }),
             setIsDraggingMarker: (dragging) => set({ isDraggingMarker: dragging }),
             setIsHoveringMarker: (hovering) => set({ isHoveringMarker: hovering }),
+            setTransformMode: (mode) => set({ transformMode: mode }),
+            setIs2DMode: (is2D) => set({ is2DMode: is2D }),
 
             loadState: (newState) => set((state) => ({ ...state, ...newState })),
             resetState: () => set({
@@ -184,7 +242,8 @@ export const useStore = create<FactoryState>()(
                 floorMarkers: [],
                 factoryDimensions: { width: 100, depth: 60, height: 25 },
                 selectedId: null,
-                selectedMarkerId: null
+                selectedMarkerId: null,
+                is2DMode: false
             }),
         }),
         {
@@ -197,6 +256,9 @@ export const useStore = create<FactoryState>()(
                 snapInterval: state.snapInterval,
                 floorMarkers: state.floorMarkers,
                 markerSettings: state.markerSettings,
+                wallConfig: state.wallConfig,
+                roofConfig: state.roofConfig,
+                placementRestricted: state.placementRestricted,
             }),
         }
     )

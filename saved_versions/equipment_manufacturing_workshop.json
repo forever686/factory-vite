@@ -1,0 +1,1419 @@
+{
+    "id": "equipment-manufacturing-workshop-v1",
+    "name": "装备制造车间",
+    "creator": "系统预设",
+    "timestamp": "2025-11-23T23:03:00+08:00",
+    "data": {
+        "factoryDimensions": {
+            "width": 100,
+            "depth": 60,
+            "height": 10
+        },
+        "objects": [
+            {
+                "id": "raw-material-storage",
+                "type": "ROOM",
+                "name": "原料仓库",
+                "position": [
+                    8,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    12,
+                    4,
+                    12
+                ]
+            },
+            {
+                "id": "finished-goods-storage",
+                "type": "ROOM",
+                "name": "成品仓库",
+                "position": [
+                    92,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    12,
+                    4,
+                    12
+                ]
+            },
+            {
+                "id": "office-room",
+                "type": "ROOM",
+                "name": "办公室",
+                "position": [
+                    8,
+                    0,
+                    50
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    15,
+                    5,
+                    16
+                ]
+            },
+            {
+                "id": "rest-room",
+                "type": "ROOM",
+                "name": "休息室",
+                "position": [
+                    28,
+                    0,
+                    50
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    12,
+                    5,
+                    16
+                ]
+            },
+            {
+                "id": "toilet",
+                "type": "ROOM",
+                "name": "厕所",
+                "position": [
+                    45,
+                    0,
+                    52
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    8,
+                    2,
+                    12
+                ]
+            },
+            {
+                "id": "shelf-raw-01",
+                "type": "MACHINE",
+                "name": "原料货架-1",
+                "position": [
+                    5,
+                    0,
+                    5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#D97706",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "shelf-raw-02",
+                "type": "MACHINE",
+                "name": "原料货架-2",
+                "position": [
+                    5,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#D97706",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "shelf-raw-03",
+                "type": "MACHINE",
+                "name": "原料货架-3",
+                "position": [
+                    5,
+                    0,
+                    11
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#D97706",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "shelf-finished-01",
+                "type": "MACHINE",
+                "name": "成品货架-1",
+                "position": [
+                    95,
+                    0,
+                    5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#10B981",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "shelf-finished-02",
+                "type": "MACHINE",
+                "name": "成品货架-2",
+                "position": [
+                    95,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#10B981",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "shelf-finished-03",
+                "type": "MACHINE",
+                "name": "成品货架-3",
+                "position": [
+                    95,
+                    0,
+                    11
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    3.5,
+                    1
+                ],
+                "color": "#10B981",
+                "equipmentType": "SHELF",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "forklift-01",
+                "type": "MACHINE",
+                "name": "叉车-1",
+                "position": [
+                    10,
+                    0,
+                    15
+                ],
+                "rotation": [
+                    0,
+                    0.7854,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2.5,
+                    1.8
+                ],
+                "color": "#EAB308",
+                "equipmentType": "FORKLIFT",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "laser-cutter",
+                "type": "MACHINE",
+                "name": "激光切割机",
+                "position": [
+                    20,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    2,
+                    3
+                ],
+                "color": "#EF4444",
+                "equipmentType": "LASER_CUTTER",
+                "category": "PIPE_PROCESSING"
+            },
+            {
+                "id": "shearing-machine",
+                "type": "MACHINE",
+                "name": "剪板机",
+                "position": [
+                    20,
+                    0,
+                    13
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3.5,
+                    1.8,
+                    2
+                ],
+                "color": "#F97316",
+                "equipmentType": "SHEARING_MACHINE",
+                "category": "PIPE_PROCESSING"
+            },
+            {
+                "id": "cnc-01",
+                "type": "MACHINE",
+                "name": "CNC加工中心-1",
+                "position": [
+                    30,
+                    0,
+                    6
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    2.5,
+                    2.5
+                ],
+                "color": "#3B82F6",
+                "equipmentType": "CNC",
+                "category": "MACHINING"
+            },
+            {
+                "id": "cnc-02",
+                "type": "MACHINE",
+                "name": "CNC加工中心-2",
+                "position": [
+                    30,
+                    0,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    2.5,
+                    2.5
+                ],
+                "color": "#3B82F6",
+                "equipmentType": "CNC",
+                "category": "MACHINING"
+            },
+            {
+                "id": "cnc-03",
+                "type": "MACHINE",
+                "name": "CNC加工中心-3",
+                "position": [
+                    30,
+                    0,
+                    14
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    2.5,
+                    2.5
+                ],
+                "color": "#3B82F6",
+                "equipmentType": "CNC",
+                "category": "MACHINING"
+            },
+            {
+                "id": "lathe-01",
+                "type": "MACHINE",
+                "name": "数控车床-1",
+                "position": [
+                    36,
+                    0,
+                    6
+                ],
+                "rotation": [
+                    0,
+                    1.5708,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    1.8,
+                    1.5
+                ],
+                "color": "#4B5563",
+                "equipmentType": "LATHE",
+                "category": "MACHINING"
+            },
+            {
+                "id": "lathe-02",
+                "type": "MACHINE",
+                "name": "数控车床-2",
+                "position": [
+                    36,
+                    0,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    1.5708,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    1.8,
+                    1.5
+                ],
+                "color": "#4B5563",
+                "equipmentType": "LATHE",
+                "category": "MACHINING"
+            },
+            {
+                "id": "lathe-03",
+                "type": "MACHINE",
+                "name": "数控车床-3",
+                "position": [
+                    36,
+                    0,
+                    14
+                ],
+                "rotation": [
+                    0,
+                    1.5708,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    1.8,
+                    1.5
+                ],
+                "color": "#4B5563",
+                "equipmentType": "LATHE",
+                "category": "MACHINING"
+            },
+            {
+                "id": "milling-machine-01",
+                "type": "MACHINE",
+                "name": "铣床-1",
+                "position": [
+                    42,
+                    0,
+                    6
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2.2,
+                    2
+                ],
+                "color": "#6B7280",
+                "equipmentType": "MILLING_MACHINE",
+                "category": "MACHINING"
+            },
+            {
+                "id": "milling-machine-02",
+                "type": "MACHINE",
+                "name": "铣床-2",
+                "position": [
+                    42,
+                    0,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2.2,
+                    2
+                ],
+                "color": "#6B7280",
+                "equipmentType": "MILLING_MACHINE",
+                "category": "MACHINING"
+            },
+            {
+                "id": "drill-press-01",
+                "type": "MACHINE",
+                "name": "钻床-1",
+                "position": [
+                    47,
+                    0,
+                    6
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    1.5,
+                    2.2,
+                    1.5
+                ],
+                "color": "#8B5CF6",
+                "equipmentType": "DRILL_PRESS",
+                "category": "MACHINING"
+            },
+            {
+                "id": "drill-press-02",
+                "type": "MACHINE",
+                "name": "钻床-2",
+                "position": [
+                    47,
+                    0,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    1.5,
+                    2.2,
+                    1.5
+                ],
+                "color": "#8B5CF6",
+                "equipmentType": "DRILL_PRESS",
+                "category": "MACHINING"
+            },
+            {
+                "id": "grinder-01",
+                "type": "MACHINE",
+                "name": "磨床-1",
+                "position": [
+                    52,
+                    0,
+                    6
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2,
+                    1.8
+                ],
+                "color": "#F59E0B",
+                "equipmentType": "GRINDER",
+                "category": "MACHINING"
+            },
+            {
+                "id": "grinder-02",
+                "type": "MACHINE",
+                "name": "磨床-2",
+                "position": [
+                    52,
+                    0,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2,
+                    1.8
+                ],
+                "color": "#F59E0B",
+                "equipmentType": "GRINDER",
+                "category": "MACHINING"
+            },
+            {
+                "id": "cmm-01",
+                "type": "MACHINE",
+                "name": "三坐标测量机",
+                "position": [
+                    58,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2.5,
+                    2
+                ],
+                "color": "#06B6D4",
+                "equipmentType": "CMM",
+                "category": "QUALITY_CONTROL"
+            },
+            {
+                "id": "optical-comparator",
+                "type": "MACHINE",
+                "name": "光学投影仪",
+                "position": [
+                    62,
+                    0,
+                    8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    1.5,
+                    2,
+                    1.5
+                ],
+                "color": "#14B8A6",
+                "equipmentType": "OPTICAL_COMPARATOR",
+                "category": "QUALITY_CONTROL"
+            },
+            {
+                "id": "inspection-room",
+                "type": "MACHINE",
+                "name": "检测房",
+                "position": [
+                    58,
+                    0,
+                    13
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    3,
+                    3
+                ],
+                "color": "#E0F2FE",
+                "equipmentType": "INSPECTION_ROOM",
+                "category": "QUALITY_CONTROL"
+            },
+            {
+                "id": "cleaning-machine",
+                "type": "MACHINE",
+                "name": "清洗机",
+                "position": [
+                    30,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    1.5,
+                    1.5
+                ],
+                "color": "#0EA5E9",
+                "equipmentType": "CLEANING_MACHINE",
+                "category": "FACILITY"
+            },
+            {
+                "id": "workbench-01",
+                "type": "MACHINE",
+                "name": "装配工作台-1",
+                "position": [
+                    36,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    1.5,
+                    2
+                ],
+                "color": "#64748B",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "workbench-02",
+                "type": "MACHINE",
+                "name": "装配工作台-2",
+                "position": [
+                    40,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    1.5,
+                    2
+                ],
+                "color": "#64748B",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "workbench-03",
+                "type": "MACHINE",
+                "name": "装配工作台-3",
+                "position": [
+                    44,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    1.5,
+                    2
+                ],
+                "color": "#64748B",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "workbench-04",
+                "type": "MACHINE",
+                "name": "装配工作台-4",
+                "position": [
+                    48,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    1.5,
+                    2
+                ],
+                "color": "#64748B",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "welding-01",
+                "type": "MACHINE",
+                "name": "焊接工位-1",
+                "position": [
+                    55,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2,
+                    2
+                ],
+                "color": "#DC2626",
+                "equipmentType": "WELDING_STATION",
+                "category": "PIPE_PROCESSING"
+            },
+            {
+                "id": "welding-02",
+                "type": "MACHINE",
+                "name": "焊接工位-2",
+                "position": [
+                    59,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2,
+                    2
+                ],
+                "color": "#DC2626",
+                "equipmentType": "WELDING_STATION",
+                "category": "PIPE_PROCESSING"
+            },
+            {
+                "id": "welding-03",
+                "type": "MACHINE",
+                "name": "焊接工位-3",
+                "position": [
+                    63,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2,
+                    2
+                ],
+                "color": "#DC2626",
+                "equipmentType": "WELDING_STATION",
+                "category": "PIPE_PROCESSING"
+            },
+            {
+                "id": "assembly-line-01",
+                "type": "MACHINE",
+                "name": "总装工位-1",
+                "position": [
+                    70,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    1.5,
+                    3
+                ],
+                "color": "#10B981",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "assembly-line-02",
+                "type": "MACHINE",
+                "name": "总装工位-2",
+                "position": [
+                    76,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    4,
+                    1.5,
+                    3
+                ],
+                "color": "#10B981",
+                "equipmentType": "WORKBENCH",
+                "category": "MACHINING"
+            },
+            {
+                "id": "test-bench",
+                "type": "MACHINE",
+                "name": "测试台架",
+                "position": [
+                    83,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3.5,
+                    2,
+                    3
+                ],
+                "color": "#8B5CF6",
+                "equipmentType": "TEST_BENCH",
+                "category": "QUALITY_CONTROL"
+            },
+            {
+                "id": "packaging-table",
+                "type": "MACHINE",
+                "name": "包装台",
+                "position": [
+                    90,
+                    0,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    3,
+                    1.2,
+                    2.5
+                ],
+                "color": "#F59E0B",
+                "equipmentType": "WORKBENCH",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "agv-01",
+                "type": "MACHINE",
+                "name": "AGV-1",
+                "position": [
+                    25,
+                    0,
+                    18
+                ],
+                "rotation": [
+                    0,
+                    0.7854,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    0.8,
+                    1.5
+                ],
+                "color": "#F59E0B",
+                "equipmentType": "AGV",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "agv-02",
+                "type": "MACHINE",
+                "name": "AGV-2",
+                "position": [
+                    50,
+                    0,
+                    18
+                ],
+                "rotation": [
+                    0,
+                    2.3562,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    0.8,
+                    1.5
+                ],
+                "color": "#F59E0B",
+                "equipmentType": "AGV",
+                "category": "STORAGE_LOGISTICS"
+            },
+            {
+                "id": "crane-01",
+                "type": "CRANE",
+                "name": "行车-加工区",
+                "position": [
+                    40,
+                    6,
+                    10
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    25,
+                    2,
+                    5
+                ]
+            },
+            {
+                "id": "crane-02",
+                "type": "CRANE",
+                "name": "行车-装配区",
+                "position": [
+                    60,
+                    6,
+                    22
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    30,
+                    2,
+                    5
+                ]
+            },
+            {
+                "id": "electrical-cabinet-01",
+                "type": "MACHINE",
+                "name": "配电柜-1",
+                "position": [
+                    95,
+                    0,
+                    30
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    0.8,
+                    2.2,
+                    0.6
+                ],
+                "color": "#E5E7EB",
+                "equipmentType": "ELECTRICAL_CABINET",
+                "category": "FACILITY"
+            },
+            {
+                "id": "electrical-cabinet-02",
+                "type": "MACHINE",
+                "name": "配电柜-2",
+                "position": [
+                    95,
+                    0,
+                    32
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    0.8,
+                    2.2,
+                    0.6
+                ],
+                "color": "#E5E7EB",
+                "equipmentType": "ELECTRICAL_CABINET",
+                "category": "FACILITY"
+            },
+            {
+                "id": "air-compressor",
+                "type": "MACHINE",
+                "name": "空压机",
+                "position": [
+                    95,
+                    0,
+                    35
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2.5,
+                    2.5,
+                    2
+                ],
+                "color": "#0EA5E9",
+                "equipmentType": "AIR_COMPRESSOR",
+                "category": "FACILITY"
+            },
+            {
+                "id": "window-01",
+                "type": "WINDOW",
+                "name": "窗户-1",
+                "position": [
+                    20,
+                    3.5,
+                    0.5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    1.5,
+                    0.2
+                ],
+                "color": "#94A3B8",
+                "canFloat": true
+            },
+            {
+                "id": "window-02",
+                "type": "WINDOW",
+                "name": "窗户-2",
+                "position": [
+                    40,
+                    3.5,
+                    0.5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    1.5,
+                    0.2
+                ],
+                "color": "#94A3B8",
+                "canFloat": true
+            },
+            {
+                "id": "window-03",
+                "type": "WINDOW",
+                "name": "窗户-3",
+                "position": [
+                    60,
+                    3.5,
+                    0.5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    1.5,
+                    0.2
+                ],
+                "color": "#94A3B8",
+                "canFloat": true
+            },
+            {
+                "id": "window-04",
+                "type": "WINDOW",
+                "name": "窗户-4",
+                "position": [
+                    80,
+                    3.5,
+                    0.5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "dimensions": [
+                    2,
+                    1.5,
+                    0.2
+                ],
+                "color": "#94A3B8",
+                "canFloat": true
+            }
+        ],
+        "floorMarkers": [
+            {
+                "id": "marker-raw-storage",
+                "type": "rectangle",
+                "name": "原料仓储区",
+                "points": [
+                    [
+                        2,
+                        2
+                    ],
+                    [
+                        14,
+                        14
+                    ]
+                ],
+                "color": "#D97706",
+                "width": 2,
+                "label": "原料仓储区",
+                "filled": true,
+                "opacity": 0.15,
+                "showLabel": true
+            },
+            {
+                "id": "marker-cutting",
+                "type": "rectangle",
+                "name": "下料区",
+                "points": [
+                    [
+                        17,
+                        4
+                    ],
+                    [
+                        25,
+                        16
+                    ]
+                ],
+                "color": "#EF4444",
+                "width": 2,
+                "label": "下料区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-machining",
+                "type": "rectangle",
+                "name": "精密加工区",
+                "points": [
+                    [
+                        27,
+                        3
+                    ],
+                    [
+                        56,
+                        17
+                    ]
+                ],
+                "color": "#3B82F6",
+                "width": 2,
+                "label": "精密加工区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-qc",
+                "type": "rectangle",
+                "name": "质检区",
+                "points": [
+                    [
+                        56,
+                        5
+                    ],
+                    [
+                        65,
+                        16
+                    ]
+                ],
+                "color": "#06B6D4",
+                "width": 2,
+                "label": "质检区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-assembly",
+                "type": "rectangle",
+                "name": "装配区",
+                "points": [
+                    [
+                        28,
+                        19
+                    ],
+                    [
+                        52,
+                        25
+                    ]
+                ],
+                "color": "#10B981",
+                "width": 2,
+                "label": "装配区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-welding",
+                "type": "rectangle",
+                "name": "焊接区",
+                "points": [
+                    [
+                        53,
+                        19
+                    ],
+                    [
+                        66,
+                        25
+                    ]
+                ],
+                "color": "#DC2626",
+                "width": 2,
+                "label": "焊接区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-final-assembly",
+                "type": "rectangle",
+                "name": "总装区",
+                "points": [
+                    [
+                        68,
+                        19
+                    ],
+                    [
+                        88,
+                        25
+                    ]
+                ],
+                "color": "#8B5CF6",
+                "width": 2,
+                "label": "总装区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-packaging",
+                "type": "rectangle",
+                "name": "包装区",
+                "points": [
+                    [
+                        88,
+                        19
+                    ],
+                    [
+                        94,
+                        25
+                    ]
+                ],
+                "color": "#F59E0B",
+                "width": 2,
+                "label": "包装区",
+                "filled": true,
+                "opacity": 0.2,
+                "showLabel": true
+            },
+            {
+                "id": "marker-finished-storage",
+                "type": "rectangle",
+                "name": "成品仓储区",
+                "points": [
+                    [
+                        86,
+                        2
+                    ],
+                    [
+                        98,
+                        14
+                    ]
+                ],
+                "color": "#10B981",
+                "width": 2,
+                "label": "成品仓储区",
+                "filled": true,
+                "opacity": 0.15,
+                "showLabel": true
+            },
+            {
+                "id": "marker-main-aisle",
+                "type": "rectangle",
+                "name": "主通道",
+                "points": [
+                    [
+                        15,
+                        17
+                    ],
+                    [
+                        95,
+                        19
+                    ]
+                ],
+                "color": "#FBBF24",
+                "width": 1,
+                "label": "主通道",
+                "filled": true,
+                "opacity": 0.1,
+                "showLabel": true
+            },
+            {
+                "id": "marker-office-area",
+                "type": "rectangle",
+                "name": "办公生活区",
+                "points": [
+                    [
+                        2,
+                        42
+                    ],
+                    [
+                        52,
+                        58
+                    ]
+                ],
+                "color": "#94A3B8",
+                "width": 1,
+                "label": "办公生活区",
+                "filled": true,
+                "opacity": 0.1,
+                "showLabel": true
+            }
+        ]
+    }
+}

@@ -3,28 +3,11 @@ import { TransformControls } from '@react-three/drei';
 import { useStore } from '@/store/useStore';
 
 export default function TransformController() {
-    const { selectedId, objects, updateObject, snapToGrid, snapInterval, factoryDimensions } = useStore();
+    const { selectedId, objects, updateObject, snapToGrid, snapInterval, factoryDimensions, placementRestricted, transformMode } = useStore();
     const transformRef = useRef<any>(null);
     const selectedObject = objects.find(obj => obj.id === selectedId);
 
-    // Handle keyboard shortcuts for mode switching
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (!transformRef.current || !selectedId) return;
-
-            // Mode switching
-            if (e.key === 't' || e.key === 'T') {
-                transformRef.current.setMode('translate');
-            } else if (e.key === 'r' || e.key === 'R') {
-                transformRef.current.setMode('rotate');
-            } else if (e.key === 's' || e.key === 'S') {
-                transformRef.current.setMode('scale');
-            }
-        };
-
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedId]);
+    // ... (keep existing code)
 
     // Handle transform changes
     const handleChange = () => {
@@ -49,16 +32,27 @@ export default function TransformController() {
             ];
         }
 
-        // Boundary constraints: keep object within factory bounds
-        const halfWidth = selectedObject.dimensions[0] / 2;
-        const halfDepth = selectedObject.dimensions[2] / 2;
+        // Boundary constraints: keep object within factory bounds if restricted
+        if (placementRestricted && transformRef.current.mode === 'translate') {
+            // Calculate AABB (Axis Aligned Bounding Box) based on rotation
+            const rotationY = object.rotation.y;
+            const w = selectedObject.dimensions[0];
+            const d = selectedObject.dimensions[2];
 
-        position[0] = Math.max(halfWidth, Math.min(factoryDimensions.width - halfWidth, position[0]));
-        position[2] = Math.max(halfDepth, Math.min(factoryDimensions.depth - halfDepth, position[2]));
+            // Project dimensions onto X and Z axes
+            const effectiveWidth = Math.abs(w * Math.cos(rotationY)) + Math.abs(d * Math.sin(rotationY));
+            const effectiveDepth = Math.abs(w * Math.sin(rotationY)) + Math.abs(d * Math.cos(rotationY));
+
+            const halfWidth = effectiveWidth / 2;
+            const halfDepth = effectiveDepth / 2;
+
+            position[0] = Math.max(halfWidth, Math.min(factoryDimensions.width - halfWidth, position[0]));
+            position[2] = Math.max(halfDepth, Math.min(factoryDimensions.depth - halfDepth, position[2]));
+        }
 
         // Ground constraint: if object cannot float, keep it on the ground
-        if (!selectedObject.canFloat) {
-            position[1] = selectedObject.dimensions[1] / 2; // Half height to sit on ground
+        if (!selectedObject.canFloat && transformRef.current.mode === 'translate') {
+            position[1] = 0;
         }
 
         const rotation: [number, number, number] = [
@@ -82,7 +76,9 @@ export default function TransformController() {
         });
 
         // Reset scale to 1 after applying to dimensions
-        object.scale.set(1, 1, 1);
+        if (transformRef.current.mode === 'scale') {
+            object.scale.set(1, 1, 1);
+        }
     };
 
     if (!selectedObject) return null;
@@ -92,7 +88,7 @@ export default function TransformController() {
             ref={transformRef}
             position={selectedObject.position}
             rotation={selectedObject.rotation}
-            mode="translate"
+            mode={transformMode}
             onChange={handleChange}
             onMouseDown={() => {
                 // Disable orbit controls when dragging

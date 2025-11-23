@@ -1,14 +1,9 @@
 import { useRef, useState, useEffect } from 'react';
 import { useStore } from '@/store/useStore';
-import { Save, Upload, RotateCcw, FileSpreadsheet, Trash2, Clock, User, FileText, FolderOpen } from 'lucide-react';
-
-interface SavedVersion {
-    id: string;
-    name: string;
-    creator: string;
-    timestamp: string;
-    data: any;
-}
+import { Save, RotateCcw, FileSpreadsheet, Trash2, Clock, User, FolderOpen, AlertCircle, CheckCircle } from 'lucide-react';
+import { apiClient, SavedVersion } from '@/utils/api';
+import ConfirmDialog from '@/utils/ConfirmDialog';
+// 加在这个文件最上面 useState 旁边
 
 export default function PersistenceControls() {
     const store = useStore();
@@ -19,107 +14,112 @@ export default function PersistenceControls() {
     const [versionName, setVersionName] = useState('');
     const [creatorName, setCreatorName] = useState('');
     const [showVersionList, setShowVersionList] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [serverOnline, setServerOnline] = useState(true);
+    const [errorMessage, setErrorMessage] = useState('');
 
-    // Load versions from localStorage on mount
+
+    // Check server status and load versions
     useEffect(() => {
-        const saved = localStorage.getItem('factory_saved_versions');
-        if (saved) {
-            try {
-                setSavedVersions(JSON.parse(saved));
-            } catch (e) {
-                console.error('Failed to parse saved versions', e);
-            }
-        }
+        checkServerStatus();
+        const interval = setInterval(checkServerStatus, 10000);
+        return () => clearInterval(interval);
     }, []);
 
-    // Save version to localStorage
-    const handleSaveVersion = () => {
+    async function checkServerStatus() {
+        const isOnline = await apiClient.checkHealth();
+        setServerOnline(isOnline);
+        if (isOnline) {
+            loadVersions();
+        }
+    }
+
+    async function loadVersions() {
+        try {
+            const versions = await apiClient.getVersions();
+            setSavedVersions(versions);
+        } catch (error) {
+            console.error('[Load Versions] Failed:', error);
+        }
+    }
+
+    // Save version to backend
+    const handleSaveVersion = async () => {
         if (!versionName.trim() || !creatorName.trim()) {
-            alert('请输入版本名称和创建者');
+            setErrorMessage('请输入版本名称和创建者');
+            setTimeout(() => setErrorMessage(''), 3000);
             return;
         }
 
-        const newVersion: SavedVersion = {
-            id: crypto.randomUUID(),
-            name: versionName,
-            creator: creatorName,
-            timestamp: new Date().toISOString(),
-            data: {
+        if (!serverOnline) {
+            setErrorMessage('后端服务未连接，请先启动服务器');
+            setTimeout(() => setErrorMessage(''), 3000);
+            return;
+        }
+
+        setLoading(true);
+        try {
+            await apiClient.saveVersion(versionName, creatorName, {
                 factoryDimensions: store.factoryDimensions,
                 objects: store.objects,
                 floorMarkers: store.floorMarkers,
-            }
-        };
-
-        const updatedVersions = [newVersion, ...savedVersions];
-        setSavedVersions(updatedVersions);
-        localStorage.setItem('factory_saved_versions', JSON.stringify(updatedVersions));
-
-        setVersionName('');
-        alert('版本保存成功！');
-    };
-
-    // Load version
-    const handleLoadVersion = (version: SavedVersion) => {
-        if (confirm(`确定要加载版本 "${version.name}" 吗？当前未保存的更改将丢失。`)) {
-            store.loadState(version.data);
+            });
+            setVersionName('');
+            await loadVersions();
+            setErrorMessage('');
+            alert('版本保存成功！');
+        } catch (error) {
+            console.error('[Save Version] Failed:', error);
+            setErrorMessage('保存失败: ' + (error as Error).message);
+            setTimeout(() => setErrorMessage(''), 3000);
+        } finally {
+            setLoading(false);
         }
     };
 
-    // Delete version
-    const handleDeleteVersion = (id: string) => {
-        if (confirm('确定要删除此版本吗？')) {
-            const updatedVersions = savedVersions.filter(v => v.id !== id);
-            setSavedVersions(updatedVersions);
-            localStorage.setItem('factory_saved_versions', JSON.stringify(updatedVersions));
+    // Load version from backend
+    const handleLoadVersion = async (version: SavedVersion) => {
+        console.log('[Load Version] Starting:', version.id);
+        setLoading(true);
+        try {
+            console.log('[Load Version] Fetching from API...');
+            const result = await apiClient.loadVersion(version.id);
+            console.log('[Load Version] Data received:', result);
+            store.loadState(result.version.data);
+            console.log('[Load Version] State loaded successfully');
+            alert('版本加载成功！');
+        } catch (error) {
+            console.error('[Load Version] Failed:', error);
+            alert('加载失败: ' + (error as Error).message);
+        } finally {
+            setLoading(false);
         }
     };
 
-    // Export CSV
-    const handleExportCSV = () => {
-        const headers = ['ID', '名称', '类型', '位置X', '位置Y', '位置Z', '宽', '高', '深', '颜色'];
-        const rows = store.objects.map(obj => [
-            obj.id,
-            obj.name,
-            obj.type,
-            obj.position[0],
-            obj.position[1],
-            obj.position[2],
-            obj.dimensions[0],
-            obj.dimensions[1],
-            obj.dimensions[2],
-            obj.color || 'N/A'
-        ]);
-
-        const csvContent = [
-            headers.join(','),
-            ...rows.map(row => row.join(','))
-        ].join('\n');
-
-        // Add BOM for Excel compatibility
-        const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `factory_bom_${new Date().toISOString().slice(0, 10)}.csv`;
-        link.click();
+    // Delete version from backend
+    const handleDeleteVersion = async (id: string) => {
+        console.log('[Delete Version] Starting:', id);
+        setLoading(true);
+        try {
+            await apiClient.deleteVersion(id);
+            await loadVersions();
+            alert('版本删除成功！');
+        } catch (error) {
+            console.error('[Delete Version] Failed:', error);
+            alert('删除失败: ' + (error as Error).message);
+        } finally {
+            setLoading(false);
+        }
     };
 
-    // Save/Load File
-    const handleSaveFile = () => {
-        const data = {
-            factoryDimensions: store.factoryDimensions,
-            objects: store.objects,
-            floorMarkers: store.floorMarkers,
-            version: '1.0'
-        };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `factory_layout_${new Date().toISOString().slice(0, 10)}.json`;
-        link.click();
+    // 1. 把这个函数改成接收 id 参数（你已经写了，但没 async 也没处理响应）
+    const handleExportCSV = async (id: string) => {
+        if (!id) {
+            alert('请先选择一个版本');
+            return;
+        }
     };
+
 
     const handleLoadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -149,19 +149,42 @@ export default function PersistenceControls() {
         reader.readAsText(file);
     };
 
+    // 把原来的 handleReset 改成这样
+    // 1. 控制确认弹窗显示与隐藏
+    const [showConfirmReset, setShowConfirmReset] = useState(false);
     const handleReset = () => {
-        if (confirm('确定要重置所有设置吗？这将清空所有对象和标记。')) {
-            store.resetState();
-        }
+        setShowConfirmReset(true); // 显示确认弹窗
+    };
+    const confirmReset = () => {
+        store.resetState(); // 重置工厂状态
+        setShowConfirmReset(false); // 关闭弹窗
+    };
+    const cancelReset = () => {
+        setShowConfirmReset(false); // 关闭弹窗
     };
 
     return (
         <div className="space-y-4">
+            {/* Server Status Indicator */}
+            {!serverOnline && (
+                <div className="bg-red-900/20 border border-red-500/50 rounded-sm p-2 text-xs text-red-400 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4" />
+                    <span>后端服务未连接</span>
+                </div>
+            )}
+
+            {errorMessage && (
+                <div className="bg-yellow-900/20 border border-yellow-500/50 rounded-sm p-2 text-xs text-yellow-400">
+                    {errorMessage}
+                </div>
+            )}
+
             {/* Version Control Section */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 text-slate-400 mb-1">
                     <Clock className="w-3 h-3" />
                     <span className="text-[10px] uppercase tracking-wider font-bold">版本控制</span>
+                    {serverOnline && <CheckCircle className="w-3 h-3 text-green-500" />}
                 </div>
 
                 <div className="space-y-2 bg-slate-950/50 p-2 rounded-sm border border-slate-800">
@@ -181,10 +204,11 @@ export default function PersistenceControls() {
                     />
                     <button
                         onClick={handleSaveVersion}
-                        className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-sm transition-colors text-xs font-medium text-white shadow-lg shadow-blue-900/20"
+                        disabled={loading || !serverOnline}
+                        className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed px-3 py-1.5 rounded-sm transition-colors text-xs font-medium text-white shadow-lg shadow-blue-900/20"
                     >
                         <Save className="w-3.5 h-3.5" />
-                        <span>保存新版本</span>
+                        <span>{loading ? '保存中...' : '保存新版本'}</span>
                     </button>
                 </div>
 
@@ -199,80 +223,65 @@ export default function PersistenceControls() {
                     <span className="text-[10px]">{showVersionList ? '▼' : '▶'}</span>
                 </button>
 
-                {showVersionList && (
+                {showVersionList && savedVersions.length > 0 && (
                     <div className="max-h-48 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
-                        {savedVersions.length === 0 ? (
-                            <div className="text-[10px] text-slate-600 text-center py-2">暂无保存的版本</div>
-                        ) : (
-                            savedVersions.map(version => (
-                                <div key={version.id} className="bg-slate-900/80 p-2 rounded-sm border border-slate-800 text-xs group hover:border-slate-600 transition-colors">
-                                    <div className="flex justify-between items-start mb-1">
-                                        <span className="font-bold text-blue-400">{version.name}</span>
-                                        <button
-                                            onClick={() => handleDeleteVersion(version.id)}
-                                            className="text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
-                                            title="删除"
-                                        >
-                                            <Trash2 className="w-3 h-3" />
-                                        </button>
+                        {savedVersions.map(version => (
+                            <div key={version.id} className="bg-slate-900/80 p-3 rounded-sm border border-slate-800 text-xs group hover:border-slate-600 transition-colors">
+
+                                <div className="flex justify-between items-start mb-2">
+                                    <div>
+                                        <div className="font-bold text-blue-400">{version.name}</div>
+                                        <div className="text-slate-500 flex items-center gap-1 mt-1">
+                                            <User className="w-3 h-3" />
+                                            <span>{version.creator}</span>
+                                            <Clock className="w-3 h-3 ml-2" />
+                                            <span>{new Date(version.timestamp).toLocaleDateString()}</span>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-1 text-slate-500 mb-1">
-                                        <User className="w-3 h-3" />
-                                        <span>{version.creator}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1 text-slate-600 mb-2 text-[10px]">
-                                        <Clock className="w-3 h-3" />
-                                        <span>{new Date(version.timestamp).toLocaleString()}</span>
-                                    </div>
+
                                     <button
-                                        onClick={() => handleLoadVersion(version)}
-                                        className="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-1 rounded-sm transition-colors border border-slate-700"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleDeleteVersion(version.id);
+                                        }}
+                                        className="text-red-400 hover:text-red-300 opacity-0 group-hover:opacity-100"
                                     >
-                                        加载此版本
+                                        <Trash2 className="w-4 h-4" />
                                     </button>
                                 </div>
-                            ))
-                        )}
+
+                                <div className="flex gap-2 mt-3">
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleLoadVersion(version);
+                                        }}
+                                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-1.5 rounded text-xs"
+                                    >
+                                        加载
+                                    </button>
+
+                                    {/* 新增：导出这个版本的 CSV */}
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleExportCSV(version.id);
+                                        }}
+                                        className="flex-1 bg-green-600 hover:bg-green-700 text-white py-1.5 rounded text-xs flex items-center justify-center gap-1"
+                                        title="下载这个版本的设备清单"
+                                    >
+                                        <FileSpreadsheet className="w-3.5 h-3.5" />
+                                        CSV
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 )}
             </div>
 
             {/* File Operations Section */}
             <div className="space-y-2 pt-2 border-t border-slate-800">
-                <div className="flex items-center gap-2 text-slate-400 mb-1">
-                    <FileText className="w-3 h-3" />
-                    <span className="text-[10px] uppercase tracking-wider font-bold">文件操作</span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                    <button
-                        onClick={handleSaveFile}
-                        className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-sm transition-colors text-xs border border-slate-700 hover:border-slate-600"
-                        title="保存为JSON文件"
-                    >
-                        <Save className="w-3.5 h-3.5" />
-                        <span>导出JSON</span>
-                    </button>
-
-                    <button
-                        onClick={() => fileInputRef.current?.click()}
-                        className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-sm transition-colors text-xs border border-slate-700 hover:border-slate-600"
-                        title="从JSON文件加载"
-                    >
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>导入JSON</span>
-                    </button>
-                </div>
-
-                <button
-                    onClick={handleExportCSV}
-                    className="w-full flex items-center justify-center gap-2 bg-green-900/20 hover:bg-green-900/30 text-green-400 border border-green-900/50 hover:border-green-500 px-3 py-2 rounded-sm transition-colors text-xs"
-                    title="导出设备清单为Excel/CSV"
-                >
-                    <FileSpreadsheet className="w-3.5 h-3.5" />
-                    <span>导出设备清单 (Excel)</span>
-                </button>
-
                 <button
                     onClick={handleReset}
                     className="w-full flex items-center justify-center gap-2 bg-red-900/10 hover:bg-red-900/20 text-red-500 border border-red-900/30 hover:border-red-500 px-3 py-2 rounded-sm transition-colors text-xs mt-4"
@@ -281,14 +290,16 @@ export default function PersistenceControls() {
                     <span>重置工厂</span>
                 </button>
 
-                <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleLoadFile}
-                    accept=".json"
-                    className="hidden"
+                {/* 确认重置弹窗 */}
+                <ConfirmDialog
+                    isOpen={showConfirmReset}
+                    onConfirm={confirmReset}
+                    onCancel={cancelReset}
                 />
             </div>
         </div>
+
     );
+
+
 }
