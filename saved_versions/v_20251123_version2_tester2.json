@@ -1,12 +1,12 @@
 {
-  "id": "b5423cb1-30e2-42f3-bb16-994c207d5472",
+  "id": "e6fe2ed0-0c52-469e-bc16-e7cdb8b381d7",
   "name": "version2",
   "creator": "tester2",
-  "timestamp": "2025-11-23T14:45:35.862Z",
+  "timestamp": "2025-11-23T16:02:39.673Z",
   "data": {
     "factoryDimensions": {
       "width": 100,
-      "depth": 60,
+      "depth": 80,
       "height": 10
     },
     "objects": [

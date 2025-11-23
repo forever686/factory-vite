@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  factory-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: factory-visualization
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - ./saved_versions:/app/saved_versions
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
